@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>❤️</title>
+  <style>
+    :root{
+      --bg1:#140016;
+      --bg2:#ff4b6e;
+      --heart:#ff1744;
+      --glow: rgba(255, 23, 68, .85);
+      --glow2: rgba(255, 255, 255, .35);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; margin:0; }
+
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(circle at top, #ffd1e8, var(--bg2), var(--bg1));
+      overflow:hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    /* Scène 3D (préfixes iOS) */
+    .scene{
+      width:min(78vw, 360px);
+      height:min(78vw, 360px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      perspective: 900px;
+      -webkit-perspective: 900px;
+
+      filter: drop-shadow(0 0 20px var(--glow));
+    }
+
+    .spin{
+      position:relative;
+      width:240px;
+      height:220px;
+
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+
+      animation: spin 6s linear infinite;
+      -webkit-animation: spin 6s linear infinite;
+    }
+
+    .beat{
+      position:absolute;
+      inset:0;
+
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+
+      animation: beat 1.05s ease-in-out infinite;
+      -webkit-animation: beat 1.05s ease-in-out infinite;
+    }
+
+    .slice{
+      position:absolute;
+      inset:0;
+
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+
+      will-change: transform, opacity;
+    }
+
+    /* Coeur “base” */
+    .heart{
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:200px;
+      height:180px;
+      transform: translate(-50%,-50%) rotate(-45deg);
+      -webkit-transform: translate(-50%,-50%) rotate(-45deg);
+      background: var(--heart);
+      border-radius: 18px;
+      box-shadow:
+        0 0 35px var(--glow),
+        0 0 12px var(--glow2) inset;
+    }
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width:200px;
+      height:200px;
+      background: var(--heart);
+      border-radius:50%;
+      box-shadow: 0 0 10px rgba(255,255,255,.18) inset;
+    }
+    .heart::before{ top:-100px; left:0; }
+    .heart::after { top:0; left:100px; }
+
+    .shine{
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:120px;
+      height:90px;
+      transform: translate(-90%,-125%) rotate(-25deg);
+      -webkit-transform: translate(-90%,-125%) rotate(-25deg);
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%);
+      mix-blend-mode: screen;
+      pointer-events:none;
+      opacity:.85;
+    }
+
+    @keyframes spin{
+      0%   { transform: rotateX(12deg) rotateY(0deg); }
+      100% { transform: rotateX(12deg) rotateY(360deg); }
+    }
+    @-webkit-keyframes spin{
+      0%   { -webkit-transform: rotateX(12deg) rotateY(0deg); }
+      100% { -webkit-transform: rotateX(12deg) rotateY(360deg); }
+    }
+
+    @keyframes beat{
+      0%, 100% { transform: scale(1); }
+      20%      { transform: scale(1.08); }
+      40%      { transform: scale(1.02); }
+      60%      { transform: scale(1.12); }
+      80%      { transform: scale(1.03); }
+    }
+    @-webkit-keyframes beat{
+      0%, 100% { -webkit-transform: scale(1); }
+      20%      { -webkit-transform: scale(1.08); }
+      40%      { -webkit-transform: scale(1.02); }
+      60%      { -webkit-transform: scale(1.12); }
+      80%      { -webkit-transform: scale(1.03); }
+    }
+
+    /* Fallback 2D (si la 3D est bloquée) */
+    .fallback2d{
+      display:none;
+      width:200px;
+      height:180px;
+      position:relative;
+      transform: rotate(-45deg);
+      -webkit-transform: rotate(-45deg);
+      background: var(--heart);
+      border-radius: 18px;
+      box-shadow: 0 0 35px var(--glow);
+      animation: beat 1.05s ease-in-out infinite;
+      -webkit-animation: beat 1.05s ease-in-out infinite;
+    }
+    .fallback2d::before,
+    .fallback2d::after{
+      content:"";
+      position:absolute;
+      width:200px;
+      height:200px;
+      background: var(--heart);
+      border-radius:50%;
+    }
+    .fallback2d::before{ top:-100px; left:0; }
+    .fallback2d::after{ top:0; left:100px; }
+
+    @media (max-width: 420px){
+      .spin{ width:210px; height:190px; }
+      .heart{ width:175px; height:158px; }
+      .heart::before, .heart::after{ width:175px; height:175px; }
+      .heart::before{ top:-87.5px; }
+      .heart::after{ left:87.5px; }
+      .shine{ width:105px; height:78px; }
+
+      .fallback2d{ width:175px; height:158px; }
+      .fallback2d::before, .fallback2d::after{ width:175px; height:175px; }
+      .fallback2d::before{ top:-87.5px; }
+      .fallback2d::after{ left:87.5px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scene" id="scene">
+    <div class="spin" id="spin">
+      <div class="beat" id="beat"></div>
+    </div>
+
+    <!-- fallback (invisible par défaut) -->
+    <div class="fallback2d" id="fallback2d"></div>
+  </div>
+
+  <script>
+    const beat = document.getElementById("beat");
+    const spin = document.getElementById("spin");
+    const fallback2d = document.getElementById("fallback2d");
+
+    // Détection simple : si preserve-3d n'est pas pris en charge, on force le fallback
+    const supports3D =
+      CSS.supports("transform-style", "preserve-3d") ||
+      CSS.supports("-webkit-transform-style", "preserve-3d");
+
+    if (!supports3D) {
+      spin.style.display = "none";
+      fallback2d.style.display = "block";
+    } else {
+      // Créer les tranches 3D
+      const slices = 26;
+      const depth = 80;
+      const step = depth / (slices - 1);
+
+      for (let i = 0; i < slices; i++) {
+        const z = -depth/2 + i * step;
+
+        const slice = document.createElement("div");
+        slice.className = "slice";
+        slice.style.transform = `translateZ(${z}px)`;
+        slice.style.webkitTransform = `translateZ(${z}px)`;
+
+        const t = i / (slices - 1);
+        const opacity = 0.18 + (1 - Math.abs(t - 0.5) * 1.6) * 0.55;
+        slice.style.opacity = Math.max(0.12, Math.min(1, opacity));
+
+        const heart = document.createElement("div");
+        heart.className = "heart";
+
+        const bright = 0.9 + (t * 0.25);
+        heart.style.filter = `brightness(${bright}) saturate(1.05)`;
+
+        slice.appendChild(heart);
+
+        if (i > slices * 0.62) {
+          const shine = document.createElement("div");
+          shine.className = "shine";
+          slice.appendChild(shine);
+        }
+
+        beat.appendChild(slice);
+      }
+    }
+
+    // Tap pour changer vitesse (mobile friendly)
+    let fast = false;
+    document.body.addEventListener("click", () => {
+      fast = !fast;
+      spin.style.animationDuration = fast ? "3.2s" : "6s";
+      spin.style.webkitAnimationDuration = fast ? "3.2s" : "6s";
+    }, { passive:true });
+  </script>
+</body>
+</html>
